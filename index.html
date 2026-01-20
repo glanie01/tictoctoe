@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="flex justify-center min-h-screen bg-blue-100">
+
+    <div>
+        <div id="board" class="grid grid-cols-3 gap-2 mt-10 bg-blue-200 p-2 rouonded-xl mx-auto"></div>
+        <!-- <h1 class="text-3xl text-center font-semibold mt-5 text-black animate-ping">Let's Play&nbsp;</h1> -->
+        <h1 class="text-blue text-3xl font-semibold text-center" id="message"></h1>
+        <br>
+
+        <button
+            class=" bg-green-700 text-center text-white text-2xl p-5 w-40 rounded-full mx-50 hover: bg-green-650 cursor cursor-pointer"
+            onclick="Restart()">Restart</button>
+    </div>
+
+
+
+
+
+
+
+    <script>
+
+        const boardDiv = document.getElementById("board");
+        const messageDiv = document.getElementById("message");
+
+        let boardCells = [
+            ["", "", ""],
+            ["", "", ""],
+            ["", "", ""]
+        ];
+
+
+
+        drawBoard();
+
+        function drawBoard() {
+
+            let boardHtml = "";
+
+            for (let row = 0; row < boardCells.length; row++) {
+                for (let col = 0; col < boardCells[row].length; col++) {
+                    if (boardCells[row][col] == "X") {
+                        boardHtml += createXCellHtml(row, col);
+                    } else if (boardCells[row][col] == "O") {
+                        boardHtml += createOCellHtml(row, col);
+                    } else {
+                        boardHtml += createBlankCellHtml(row, col);
+                    }
+
+                }
+            }
+            boardDiv.innerHTML = boardHtml;
+        }
+
+        let currentPlayer = "X";
+        message.innerHTML = "Player X's turn";
+
+        function cellClicked(row, col) {
+            if (boardCells[row][col] === "") {
+                boardCells[row][col] = currentPlayer;
+                if (isWinner(currentPlayer)) {
+                    message.innerHTML = `Player ${currentPlayer} wins!`;
+                } else {
+                    if (currentPlayer === 'X') {
+                        currentPlayer = 'O';
+                        message.innerHTML = `Player ${currentPlayer}'s turn`;
+                    } else {
+                        currentPlayer = 'X';
+                        message.innerHTML = `Player ${currentPlayer}'s turn`;
+                    }
+
+
+                    // currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+                }
+            }
+            drawBoard();
+        }
+
+
+        function isWinner(user) {
+            // for rows
+            for (let row = 0; row < boardCells.length; row++) {
+                if (boardCells[row][0] == user
+                    && boardCells[row][1] == user
+                    && boardCells[row][2] == user) {
+                    return true;
+                }
+            }
+
+            // for columns
+            for (let col = 0; col < 3; col++) {
+                if (boardCells[0][col] == user
+                    && boardCells[1][col] == user
+                    && boardCells[2][col] == user) {
+                    return true;
+                }
+
+                // for diagonal
+                if (boardCells[0][0] == user
+                    && boardCells[1][1] == user
+                    && boardCells[2][2] == user) {
+                    return true;
+                }
+                if (boardCells[0][2] == user
+                    && boardCells[1][1] == user
+                    && boardCells[2][0] == user) {
+                    return true;
+                }
+                return false;
+            }
+        }
+
+
+        function createXCellHtml(row, col) {
+            return `
+             
+             <div onclick= "cellClicked(${row}, ${col})"
+             class= "flex items-center justify-center w-40 h-40 bg-gray-900 rounded-xl text-4xl font-bold text-pink-800 cursor-pointer shadow-md">
+            X
+            </div>
+            `;
+        }
+
+        function createOCellHtml(row, col) {
+            return `
+            <div onclick="cellClicked (${row}, ${col})"
+            class="flex items-center justify-center w-40 h-40 bg-gray-900 rounded-xl text-4xl font-bold text-pink-800 cursor-pointer shadow-md"  >
+          O
+          </div>
+          `;
+        }
+
+        function createBlankCellHtml(row, col) {
+            return `
+            <div onclick="cellClicked (${row}, ${col})"
+            class="flex items-center justify-center w-40 h-40 bg-rose-400 rounded-xl cursor-pointer shadow-md">
+            </div>
+            `;
+        }
+        function Restart() {
+            boardCells = [
+                ["", "", ""],
+                ["", "", ""],
+                ["", "", ""]
+            ];
+            drawBoard();
+
+        }
+
+
+
+
+    </script>
+</body>
+
+</html>
